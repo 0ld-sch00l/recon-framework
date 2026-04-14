@@ -1,0 +1,33 @@
+# ─── Core Framework ──────────────────────────────────────────────
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+pydantic==2.9.0
+pydantic-settings==2.5.0
+
+# ─── LLM — LiteLLM multi-provider (OpenAI, Anthropic, Gemini, Ollama...) ─
+litellm==1.52.0
+openai==1.57.0
+anthropic==0.36.0
+
+# ─── HTTP & Web ──────────────────────────────────────────────────
+httpx[socks]==0.27.0
+playwright==1.47.0
+
+# ─── Database ────────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.35
+asyncpg==0.29.0
+alembic==1.13.3
+
+# ─── Task Queue ──────────────────────────────────────────────────
+celery[redis]==5.4.0
+redis==5.1.0
+
+# ─── Utilities ───────────────────────────────────────────────────
+python-dotenv==1.0.1
+structlog==24.4.0
+cryptography==43.0.1
+
+# ─── Testing ─────────────────────────────────────────────────────
+pytest==8.3.3
+pytest-asyncio==0.24.0
+pytest-mock==3.14.0

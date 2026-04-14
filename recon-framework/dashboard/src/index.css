@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void:    #080b0f;
+  --bg-dark:    #0d1117;
+  --bg-panel:   #111820;
+  --bg-surface: #161f2b;
+  --bg-hover:   #1a2535;
+  --border:     #1e2d3d;
+  --border-dim: #162030;
+  --text-bright: #e8f4fd;
+  --text-main:   #a8bfd4;
+  --text-muted:  #4d6680;
+  --text-ghost:  #2a3d52;
+  --accent-blue:   #3b9eff;
+  --accent-cyan:   #00d4ff;
+  --accent-green:  #00ff9d;
+  --accent-orange: #ff8c42;
+  --accent-red:    #ff3d5a;
+  --accent-purple: #a855f7;
+  --sev-critical: #ff2d55;
+  --sev-high:     #ff6b35;
+  --sev-medium:   #ffd60a;
+  --sev-low:      #30d5c8;
+  --sev-info:     #636e7b;
+  --mode-cloud: #3b9eff;
+  --mode-htb:   #ff6b35;
+  --mode-local: #00ff9d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-void);
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-ghost); }
+
+/* ── Scan grid line background ─────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-dim) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Severity pulse animations ─────────────────────────────── */
+@keyframes pulse-critical {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 85, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(255, 45, 85, 0); }
+}
+@keyframes pulse-high {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(255, 107, 53, 0); }
+}
+.pulse-critical { animation: pulse-critical 2s infinite; }
+.pulse-high     { animation: pulse-high 2.5s infinite; }
+
+/* ── Scan phase progress bar ───────────────────────────────── */
+@keyframes scan-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.scan-sweep {
+  animation: scan-sweep 2s ease-in-out infinite;
+}
+
+/* ── Finding slide in ──────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.finding-enter { animation: slideIn 0.25s ease forwards; }
+
+/* ── Terminal blink ────────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+/* ── Glow effects ──────────────────────────────────────────── */
+.glow-blue   { text-shadow: 0 0 12px rgba(59, 158, 255, 0.6); }
+.glow-green  { text-shadow: 0 0 12px rgba(0, 255, 157, 0.6); }
+.glow-orange { text-shadow: 0 0 12px rgba(255, 107, 53, 0.6); }
+.glow-red    { text-shadow: 0 0 12px rgba(255, 45, 85, 0.8); }
+
+/* ── Panel border glow ─────────────────────────────────────── */
+.panel-active {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 20px rgba(59, 158, 255, 0.08), inset 0 0 20px rgba(59, 158, 255, 0.02);
+}
+
+/* ── Radar ping ────────────────────────────────────────────── */
+@keyframes radar-ping {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2);   opacity: 0; }
+}
+.radar-ping { animation: radar-ping 1.5s ease-out infinite; }
+
+/* ── VPN indicator ─────────────────────────────────────────── */
+@keyframes vpn-flow {
+  0%   { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
